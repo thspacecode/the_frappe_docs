@@ -2,6 +2,8 @@
 
 /* Include utility classes used by the compiled The Docs packages. */
 @source "../node_modules/@the-docs";
+@source "../vendor/the-docs/packages/plugin-ontology/src";
+@source "../vendor/the-docs/packages/ui/src/components/hover-card.tsx";
 
 /* Keep the full-screen canvas above Desk's sidebar (z-index 1023). */
 .excalidraw-modal {

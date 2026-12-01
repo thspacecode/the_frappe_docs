@@ -12,6 +12,11 @@ const boundary: Plugin = {
   name: "desk-docs-boundary",
   enforce: "pre",
   transform(code, id) {
+    if (id.endsWith("/packages/ui/src/components/hover-card.tsx")) {
+      return `import { DeskPortal } from ${JSON.stringify(bridge)};\n${code}`
+        .replace("<HoverCardPrimitive.Portal>", "<DeskPortal component={HoverCardPrimitive.Portal}>")
+        .replace("</HoverCardPrimitive.Portal>", "</DeskPortal>");
+    }
     if (!id.includes("/@the-docs/core/dist/components/")) return;
     const portals = [...code.matchAll(/_jsx[s]?\((\w+)\.Portal, \{/g)];
     if (portals.length) {
