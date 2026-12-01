@@ -12,12 +12,7 @@ const boundary: Plugin = {
   name: "desk-docs-boundary",
   enforce: "pre",
   transform(code, id) {
-    if (id.endsWith("/packages/ui/src/components/hover-card.tsx")) {
-      return `import { DeskPortal } from ${JSON.stringify(bridge)};\n${code}`
-        .replace("<HoverCardPrimitive.Portal>", "<DeskPortal component={HoverCardPrimitive.Portal}>")
-        .replace("</HoverCardPrimitive.Portal>", "</DeskPortal>");
-    }
-    if (!id.includes("/@the-docs/core/dist/components/")) return;
+    if (!id.includes("/@the-docs/core/dist/components/") && !id.endsWith("/@the-docs/ui/dist/components/hover-card.js")) return;
     const portals = [...code.matchAll(/_jsx[s]?\((\w+)\.Portal, \{/g)];
     if (portals.length) {
       code = `import { DeskPortal } from ${JSON.stringify(bridge)};\n${code}`;
@@ -48,14 +43,6 @@ const boundary: Plugin = {
 export default defineConfig({
   resolve: {
     ...preset.resolve,
-    // Use the pinned upstream runtime until its portal API is published on npm.
-    alias: [
-      {
-        find: /.*\/@the-docs\/plugin-excalidraw\/dist\/runtime\/excalidraw-image\.js$/,
-        replacement: fileURLToPath(new URL("./vendor/the-docs/packages/plugin-excalidraw/src/runtime/excalidraw-image.tsx", import.meta.url)),
-      },
-      ...(Array.isArray(preset.resolve?.alias) ? preset.resolve.alias : []),
-    ],
     dedupe: ["react", "react-dom"],
   },
   define: { "process.env.NODE_ENV": JSON.stringify("production") },

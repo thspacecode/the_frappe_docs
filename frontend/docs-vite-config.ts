@@ -1,11 +1,11 @@
 import { fileURLToPath } from "node:url";
-import { createDocsVitePlugins } from "./vendor/the-docs/packages/core/src/build/index.ts";
+import { createDocsVitePlugins } from "@the-docs/core/build";
 import { createViteConfig } from "@the-docs/preset-default/vite";
 import { bpmnRehypePlugin } from "@the-docs/plugin-bpmn/build";
 import { dataTableRehypePlugin } from "@the-docs/plugin-data-table/build";
 import { excalidrawRehypePlugin } from "@the-docs/plugin-excalidraw/build";
 import { mermaidRehypePlugin } from "@the-docs/plugin-mermaid/build";
-import { ontologyRehypePlugin } from "./vendor/the-docs/packages/plugin-ontology/src/build/index.ts";
+import { ontologyRehypePlugin } from "@the-docs/plugin-ontology/build";
 import { syntaxHighlighterRehypePlugin } from "@the-docs/plugin-syntax-highlighter/build";
 import type { Plugin, PluginOption } from "vite";
 import docsConfig from "./docs.config.ts";
@@ -34,25 +34,12 @@ export function createDocsConfig() {
         ...(options.excalidraw === false ? [] : [excalidrawRehypePlugin(options.excalidraw)]),
         ...(options.bpmn === false ? [] : [bpmnRehypePlugin(options.bpmn)]),
         ...(options.dataTable === false ? [] : [dataTableRehypePlugin(options.dataTable)]),
-        ontologyRehypePlugin,
+        ...(options.ontology === false ? [] : [ontologyRehypePlugin]),
       ],
     },
   });
   return {
     ...preset,
-    resolve: {
-      ...preset.resolve,
-      alias: [
-        {
-          find: /^@the-docs\/core$/,
-          replacement: fileURLToPath(new URL("./app/the-docs-core.ts", import.meta.url)),
-        },
-        {
-          find: "@the-docs/ui/components/hover-card",
-          replacement: fileURLToPath(new URL("./vendor/the-docs/packages/ui/src/components/hover-card.tsx", import.meta.url)),
-        },
-      ],
-    },
     plugins: [
       ...contentPlugins,
       ...flattenPlugins(preset.plugins ?? []).filter(
