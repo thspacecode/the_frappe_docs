@@ -21,11 +21,11 @@ export function flattenPlugins(plugins: PluginOption[]): Plugin[] {
   );
 }
 
-export function createDocsConfig(config = docsConfig) {
-  const preset = createViteConfig(config);
-  const options = config.plugins;
+export function createDocsConfig() {
+  const preset = createViteConfig(docsConfig);
+  const options = docsConfig.plugins;
   const contentPlugins = createDocsVitePlugins({
-    contentRoot: config.contentRoot,
+    contentRoot: docsConfig.contentRoot,
     mdx: {
       providerImportSource: fileURLToPath(new URL("./app/mdx-components.ts", import.meta.url)),
       rehypePlugins: [
@@ -58,7 +58,7 @@ export function createDocsConfig(config = docsConfig) {
       ...flattenPlugins(preset.plugins ?? []).filter(
         (plugin) => !["the-docs-content", "@mdx-js/rollup"].includes(plugin.name),
       ),
-      sourceComponentsPlugin(config.contentRoot),
+      sourceComponentsPlugin(docsConfig.contentRoot),
     ],
   };
 }
