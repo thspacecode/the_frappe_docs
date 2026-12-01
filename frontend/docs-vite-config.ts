@@ -5,6 +5,7 @@ import { bpmnRehypePlugin } from "@the-docs/plugin-bpmn/build";
 import { dataTableRehypePlugin } from "@the-docs/plugin-data-table/build";
 import { excalidrawRehypePlugin } from "@the-docs/plugin-excalidraw/build";
 import { mermaidRehypePlugin } from "@the-docs/plugin-mermaid/build";
+import { ontologyRehypePlugin } from "@the-docs/plugin-ontology/build";
 import { syntaxHighlighterRehypePlugin } from "@the-docs/plugin-syntax-highlighter/build";
 import type { Plugin, PluginOption } from "vite";
 import docsConfig from "./docs.config.ts";
@@ -33,6 +34,7 @@ export function createDocsConfig() {
         ...(options.excalidraw === false ? [] : [excalidrawRehypePlugin(options.excalidraw)]),
         ...(options.bpmn === false ? [] : [bpmnRehypePlugin(options.bpmn)]),
         ...(options.dataTable === false ? [] : [dataTableRehypePlugin(options.dataTable)]),
+        ...(options.ontology === false ? [] : [ontologyRehypePlugin]),
       ],
     },
   });
